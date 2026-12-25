@@ -3,7 +3,7 @@
 var _f=self.fetch.bind(self);self.fetch=function(i,n){if(i&&typeof i==='object'&&i.mode==='navigate')i=i.url;return _f(i,n).then(clean);};
 var cm=Cache.prototype.match;Cache.prototype.match=function(){return cm.apply(this,arguments).then(clean);};var sm=CacheStorage.prototype.match;CacheStorage.prototype.match=function(){return sm.apply(this,arguments).then(clean);};})();
 // TrapNest service worker — שם המטמון נגזר מהגרסה בבנייה
-const CACHE='trapnest-v0.1.0';
+const CACHE='trapnest-v0.2.0';
 const CORE=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./privacy_policy.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>Promise.allSettled(CORE.map(u=>c.add(u)))).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
